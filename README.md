@@ -9,9 +9,13 @@
 | Live site (Home) | https://pawankushwaha.com |
 | Portfolio | https://pawankushwaha.com/portfolio/ |
 | Free Resources | https://pawankushwaha.com/resources/ |
+| Articles | https://pawankushwaha.com/articles/ |
+| Videos | https://pawankushwaha.com/videos/ |
+| Book Summaries | https://pawankushwaha.com/book-summaries/ |
+| An article I wrote about my own system | [How I turned Claude into my personal assistant](https://pawankushwaha.com/how-i-turned-claude-into-my-personal-assistant/) |
 | My first product (Chrome extension) | [Popular Recently for YouTube on the Chrome Web Store](https://chromewebstore.google.com/detail/popular-recently-for-yout/nphahjnjpaijlboednofolnnmfkplomh) |
-| Other projects on my GitHub | [Popular Recently for YouTube](https://github.com/Pawankkushwaha/Popular-Recently-for-YouTube), [YouTube Goal Tracker](https://github.com/Pawankkushwaha/yt-goal-trackerr), [Social Media Analytics Tracker](https://github.com/Pawankkushwaha/social-media-analytics-tracker), [Marketing Funnel Analysis](https://github.com/Pawankkushwaha/marketing-funnel-analysis-google-sheet) |
-| YouTube | https://www.youtube.com/@iampawankushwaha |
+| Other projects on my GitHub | [Popular Recently for YouTube](https://github.com/Pawankkushwaha/Popular-Recently-for-YouTube), [YouTube Goal Tracker](https://github.com/Pawankkushwaha/yt-goal-trackerr), [Social Media Analytics Tracker](https://github.com/Pawankkushwaha/social-media-analytics-tracker), [Marketing Funnel Analysis](https://github.com/Pawankkushwaha/marketing-funnel-analysis-google-sheet), [Premiere Pro extension](https://github.com/Pawankkushwaha/premiere-pro-extension) |
+| YouTube | https://www.youtube.com/@pawan.kkushwaha |
 
 ## What it looks like
 
@@ -28,6 +32,22 @@
 
 ![Free Resources page](assets/resources.png)
 
+**Articles (my own articles and my LinkedIn posts in one list)**
+
+![Articles page](assets/articles.png)
+
+**An article page**
+
+![An article page](assets/article.png)
+
+**Videos (with topic filters and a Videos / Shorts toggle)**
+
+![Videos page](assets/videos.png)
+
+**Book Summaries (the list is live, each summary shows "Coming soon" for now)**
+
+![Book Summaries page](assets/book-summaries.png)
+
 ## The problem
 
 Coming from a humble background, I faced many challenges in my journey. I tried a lot of things, failed many times, and learned a lot along the way. For some reason, I was not very comfortable sharing all of that publicly.
@@ -38,13 +58,16 @@ I didn’t start because a blog meant hosting a WordPress site, so I kept procra
 
 ## What it does
 
-- Serves a Home page, a standalone Portfolio and a Free Resources hub. All three are live.
+- Serves a Home page, a standalone Portfolio, a Free Resources hub, an Articles list, a Videos page and a Book Summaries list. All of them are live.
+- Lists 37 of my YouTube videos and Shorts, which can be filtered by topic and by format. Each card opens the video on YouTube.
+- Mixes two full articles with my LinkedIn posts on one Articles page.
 - Has a shared header and footer. Pages that are not ready show as grayed-out links, so visitors can see what is coming.
 - Has built-in search (Ctrl+K) powered by Pagefind, which runs fully in the browser with no server.
 - Switches between dark and light mode.
 - Works on phone, tablet and desktop.
 - Adds SEO data to every page: title, description, canonical link, social preview tags and structured data.
 - Keeps preview links out of Google automatically.
+- Gets checked before every release: no underlined links, no leftover design-file links, no squashed images and no sideways scrolling on a phone.
 
 ## Built with
 
@@ -53,7 +76,7 @@ I didn’t start because a blog meant hosting a WordPress site, so I kept procra
 | Design | **Claude Design** | I designed every page and the design system here first |
 | Build assistant | **Claude Code** (in VS Code) | Writes the code from my design files and my rules |
 | Framework | **Astro 7** (fully static) | Turns templates into plain, fast HTML pages |
-| Content | Markdown + **MDX** | Posts will be plain text files, not database rows |
+| Content | Plain data files, Markdown + **MDX** | Lists (videos, books, articles) are plain text files, not database rows |
 | Search | **Pagefind** | Fast search with no server |
 | Images | **Sharp** + Astro images | Resizes images and serves modern formats |
 | SEO | Astro **sitemap** integration, a shared SEO component | Same SEO tags on every page |
@@ -63,7 +86,8 @@ I didn’t start because a blog meant hosting a WordPress site, so I kept procra
 | Hosting | **Netlify** free plan, Node 24 | Builds and publishes the site from GitHub |
 | Domain | Namecheap (DNS) | Points pawankushwaha.com to Netlify |
 | Editor and terminal | VS Code with the Astro extension, PowerShell | Where I read and run everything |
-| Project notes | Notion build guide, plus `CLAUDE.md` and `DESIGN.md` in the repo | My written rules, so every session starts with the same context |
+| Project notes | Notion build guide, plus `CLAUDE.md`, `DESIGN.md` and a `LESSONS.md` mistakes log in the repo | My written rules, so every session starts with the same context |
+| Quality checks | A page audit script I run in the browser before each release | Catches underlined links, old links, squashed images and sideways scrolling |
 
 ## How I built it: the complete workflow
 
@@ -92,7 +116,7 @@ flowchart LR
 **Step 3: Export the design**
 - I export each page from Claude Design as a handoff.
 - The export holds the page layout, the copy and the design tokens.
-- Sometimes the export is one large bundled HTML file. I unpack it and compare it with what is already in the repo.
+- The export is one large bundled HTML file. I unpack it and compare it with the live page before changing anything, because older copies in my project folder can be out of date.
 - The design files are the source of truth. If a plan and the design disagree, the design wins and I update the plan.
 
 **Step 4: Install the tools (one time)**
@@ -111,7 +135,7 @@ flowchart LR
 **Step 7: Build one piece at a time**
 - One prompt builds one piece: tokens and base layout, then SEO, then sitemap and robots, then each page.
 - Each piece gets its own branch.
-- After each piece I check it on desktop, in dark mode and at 375px phone width.
+- After each piece I check it on desktop, in dark mode and at 375px phone width, and I run a page audit on every page.
 - `npm run build` must finish with no errors and no warnings.
 
 **Step 8: Preview, approve, publish**
@@ -122,7 +146,12 @@ flowchart LR
 
 **Step 9: Repeat, one page at a time**
 - A page goes live only when it is fully finished.
-- Home, Portfolio and Resources are live. The rest waits on its own branch.
+- Home, Portfolio, Resources, Articles, Videos and Book Summaries are live. The rest waits on its own branch.
+
+**Step 10: Learn from every mistake**
+- When I spot a problem on the live site (for example links that were underlined, or a photo that looked squashed), I do not just fix it.
+- The cause and a way to check for it go into a lessons file. Claude Code reads that file before every new page.
+- Fixes that are not urgent wait and ship together with the next page, so they cost no extra deploy.
 
 ## Setting up Git and GitHub
 
@@ -173,15 +202,16 @@ I never upload files to Netlify by hand. I save changes with Git and push them t
 | Home `/` | Live |
 | Portfolio `/portfolio/` | Live |
 | Free Resources `/resources/` | Live |
-| Book Summaries | Built on a branch, waiting for my own text |
-| About, Articles, Videos, Products, Work With Me | Planned |
+| Articles `/articles/` | Live: 2 articles, plus links to my LinkedIn posts |
+| Videos `/videos/` | Live: 37 videos and Shorts |
+| Book Summaries `/book-summaries/` | Live as a list; each summary shows "Coming soon" until I add my own text |
+| About, Products, Work With Me | Planned (About links to the Portfolio for now) |
 
 ## What's next
 
-1. Publish About, then Book Summaries.
-2. Add Articles and Videos.
-3. Add Products and Work With Me.
-4. Run the launch checklist: Lighthouse, Bing Webmaster Tools and an uptime monitor.
+1. Publish About, then the first Book Summary (Atomic Habits).
+2. Add Products and Work With Me.
+3. Run the launch checklist: Lighthouse, Bing Webmaster Tools and an uptime monitor.
 
 ## What building this involved
 
@@ -191,6 +221,8 @@ I never upload files to Netlify by hand. I save changes with Git and push them t
 - **Debugging real setup problems.** GitHub email privacy, PowerShell policy and path wildcards each blocked me once, and I fixed each one.
 - **Shipping to a real domain.** I connected DNS, HTTPS and redirects, then verified production with `curl`.
 - **Working inside a free-tier limit.** I batch deploys to stay under 300 Netlify credits a month.
+- **Keeping a lessons log.** Every mistake I find is written down with its cause and a check, so the same mistake does not come back.
+- **Auditing before every release.** A short script checks each page at desktop and phone width before it goes live.
 
 ## About me
 
